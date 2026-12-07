@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>முதன்மை பலகை | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page-body">
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-title-row">
+      <a href="dashboard.html" class="brand-logo-area">
+        <div class="brand-icon" style="width: 40px; height: 40px; font-size: 1.3rem;">🏪</div>
+        <div class="brand-text-block">
+          <span class="store-name-display" style="font-size: 1.1rem;">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="admin-badge" data-i18n="nav_dashboard">முதன்மை பலகை (Admin Dashboard)</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <a href="index.html" class="btn btn-secondary" style="min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.85rem;" target="_blank">
+        🌐 Store View
+      </a>
+      <button class="btn btn-outline-danger" style="min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="adminLogout()" data-i18n="nav_logout">
+        🚪 வெளியேறு
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Quick Navigation Bar -->
+  <nav class="admin-nav-bar">
+    <ul class="admin-nav-links">
+      <li class="admin-nav-item"><a href="dashboard.html" class="active">📊 <span data-i18n="nav_dashboard">முதன்மை பலகை</span></a></li>
+      <li class="admin-nav-item"><a href="products.html">🛍️ <span data-i18n="nav_products">பொருட்கள் மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="stock-management.html">📦 <span data-i18n="nav_stock">கையிருப்பு மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="orders.html">📑 <span data-i18n="nav_orders">முன்பதிவுகள்</span></a></li>
+      <li class="admin-nav-item"><a href="store-settings.html">⚙️ <span data-i18n="nav_settings">கடை அமைப்புகள்</span></a></li>
+      <li class="admin-nav-item"><a href="security-monitor.html">🛡️ <span data-i18n="nav_security">பாதுகாப்பு & தனியுரிமை</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Dashboard Main Content -->
+  <main class="admin-container">
+
+    <!-- 8 Dashboard KPI Metric Cards -->
+    <div class="stats-grid">
+      <!-- 1. Total Products -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-green">🛍️</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_total_products">மொத்த பொருட்கள்</span>
+          <span class="stat-value" id="kpiTotalProducts">0</span>
+        </div>
+      </div>
+
+      <!-- 2. Total Retail Stock -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-blue">🛒</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_retail_stock">சில்லறை கையிருப்பு</span>
+          <span class="stat-value" id="kpiRetailStock">0</span>
+        </div>
+      </div>
+
+      <!-- 3. Total Wholesale Stock -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-orange">📦</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_wholesale_stock">மொத்த விற்பனை கையிருப்பு</span>
+          <span class="stat-value" id="kpiWholesaleStock">0</span>
+        </div>
+      </div>
+
+      <!-- 4. Total Orders -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-green">📑</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_total_orders">மொத்த முன்பதிவுகள்</span>
+          <span class="stat-value" id="kpiTotalOrders">0</span>
+        </div>
+      </div>
+
+      <!-- 5. Pending Orders -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-orange">⏳</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_pending_orders">நிலுவையில் உள்ளவை</span>
+          <span class="stat-value" id="kpiPendingOrders" style="color: #D97706;">0</span>
+        </div>
+      </div>
+
+      <!-- 6. Completed Orders -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-green">✅</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_completed_orders">நிறைவடைந்தவை</span>
+          <span class="stat-value" id="kpiCompletedOrders" style="color: var(--success-green);">0</span>
+        </div>
+      </div>
+
+      <!-- 7. Today's Sales -->
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-blue">💰</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_today_sales">இன்றைய விற்பனை மதிப்பு</span>
+          <span class="stat-value" id="kpiTodaySales">₹0</span>
+        </div>
+      </div>
+
+      <!-- 8. Low Stock Alerts -->
+      <div class="stat-card" style="border-left: 4px solid var(--error-red);">
+        <div class="stat-icon stat-icon-red">⚠️</div>
+        <div class="stat-info">
+          <span class="stat-label" data-i18n="dash_low_stock_alerts">குறைந்த கையிருப்பு எச்சரிக்கைகள்</span>
+          <span class="stat-value" id="kpiLowStockAlerts" style="color: var(--error-red);">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Low Stock Alert Banner (Visible only if low stock items exist) -->
+    <div id="lowStockAlertSection" class="admin-card" style="display: none; border-left: 5px solid var(--error-red);">
+      <div class="admin-card-header">
+        <div class="admin-card-title" style="color: var(--error-red); display: flex; align-items: center; gap: 0.5rem;">
+          <span>🚨</span> <span data-i18n="dash_low_stock_alerts">குறைந்த கையிருப்பு எச்சரிக்கைகள்</span>
+        </div>
+        <a href="stock-management.html" class="btn btn-action btn-action-danger">
+          <span data-i18n="nav_stock">கையிருப்பு மேலாண்மை செல்ல</span> ➔
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="prod_id">பொருள் குறியீடு</th>
+              <th data-i18n="item_name">பொருளின் பெயர்</th>
+              <th data-i18n="prod_retail_stock">சில்லறை கையிருப்பு</th>
+              <th data-i18n="prod_wholesale_stock">மொத்த கையிருப்பு</th>
+              <th data-i18n="col_status">நிலை</th>
+            </tr>
+          </thead>
+          <tbody id="lowStockTableBody">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <div class="admin-card-title" data-i18n="recent_orders">சமீபத்திய முன்பதிவுகள்</div>
+        <a href="orders.html" class="btn btn-action btn-action-primary">
+          <span data-i18n="view_all">அனைத்தையும் பார்</span> ➔
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="col_order_no">முன்பதிவு எண்</th>
+              <th data-i18n="col_customer">வாடிக்கையாளர்</th>
+              <th data-i18n="col_mobile">அலைபேசி</th>
+              <th data-i18n="col_type">வகை</th>
+              <th data-i18n="col_total">தொகை</th>
+              <th data-i18n="col_status">நிலை</th>
+              <th data-i18n="col_date">தேதி</th>
+            </tr>
+          </thead>
+          <tbody id="recentOrdersTableBody">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!checkAdminAuth(true)) return;
+      renderDashboardStats();
+
+      window.addEventListener("languageChanged", () => {
+        renderDashboardStats();
+      });
+    });
+
+    function renderDashboardStats() {
+      const products = getProducts();
+      const orders = getOrders();
+      const lang = getCurrentLanguage();
+
+      // 1. Total Products
+      document.getElementById("kpiTotalProducts").textContent = products.length;
+
+      // 2. Retail Stock
+      const totalRetailStock = products.reduce((sum, p) => sum + (Number(p.retailStock) || 0), 0);
+      document.getElementById("kpiRetailStock").textContent = totalRetailStock.toLocaleString();
+
+      // 3. Wholesale Stock
+      const totalWholesaleStock = products.reduce((sum, p) => sum + (Number(p.wholesaleStock) || 0), 0);
+      document.getElementById("kpiWholesaleStock").textContent = totalWholesaleStock.toLocaleString();
+
+      // 4. Total Orders
+      document.getElementById("kpiTotalOrders").textContent = orders.length;
+
+      // 5. Pending Orders
+      const pendingOrders = orders.filter(o => o.status === "pending" || o.status === "preparing");
+      document.getElementById("kpiPendingOrders").textContent = pendingOrders.length;
+
+      // 6. Completed Orders
+      const completedOrders = orders.filter(o => o.status === "completed");
+      document.getElementById("kpiCompletedOrders").textContent = completedOrders.length;
+
+      // 7. Today's Sales Value
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayOrders = orders.filter(o => (o.createdAt || "").slice(0, 10) === todayStr);
+      const todaySalesVal = todayOrders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
+      document.getElementById("kpiTodaySales").textContent = formatCurrency(todaySalesVal);
+
+      // 8. Low Stock Alerts (Retail < 20 or Wholesale < 50)
+      const lowStockProducts = products.filter(p => (p.retailStock < 20) || (p.wholesaleStock < 50));
+      document.getElementById("kpiLowStockAlerts").textContent = lowStockProducts.length;
+
+      // Render Low Stock Alert Table
+      const alertSection = document.getElementById("lowStockAlertSection");
+      const lowStockTbody = document.getElementById("lowStockTableBody");
+      if (lowStockProducts.length > 0) {
+        alertSection.style.display = "block";
+        lowStockTbody.innerHTML = lowStockProducts.map(p => `
+          <tr>
+            <td><code>${p.id}</code></td>
+            <td><strong>${lang === 'ta' ? p.nameTa : p.nameEn}</strong></td>
+            <td style="color: ${p.retailStock < 20 ? 'var(--error-red)' : 'inherit'}; font-weight: bold;">
+              ${p.retailStock} ${p.retailStock < 20 ? '⚠️ (<20)' : ''}
+            </td>
+            <td style="color: ${p.wholesaleStock < 50 ? 'var(--error-red)' : 'inherit'}; font-weight: bold;">
+              ${p.wholesaleStock} ${p.wholesaleStock < 50 ? '⚠️ (<50)' : ''}
+            </td>
+            <td><span class="badge badge-low-stock">${t('stock_low')}</span></td>
+          </tr>
+        `).join('');
+      } else {
+        alertSection.style.display = "none";
+      }
+
+      // Render Recent Orders Table (top 5)
+      const recentOrdersTbody = document.getElementById("recentOrdersTableBody");
+      const recentOrders = orders.slice(0, 5);
+      if (recentOrders.length === 0) {
+        recentOrdersTbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 2rem;">No orders recorded yet.</td></tr>`;
+      } else {
+        recentOrdersTbody.innerHTML = recentOrders.map(o => `
+          <tr>
+            <td><strong>${o.orderNo}</strong></td>
+            <td>${o.customerName}</td>
+            <td>${o.mobile}</td>
+            <td><span class="badge ${o.type === 'retail' ? 'badge-retail' : 'badge-wholesale'}">${o.type === 'retail' ? t('type_retail') : t('type_wholesale')}</span></td>
+            <td><strong>${formatCurrency(o.total)}</strong></td>
+            <td><span class="badge badge-${o.status}">${t('status_' + o.status) || o.status}</span></td>
+            <td>${formatDate(o.createdAt)}</td>
+          </tr>
+        `).join('');
+      }
+    }
+  </script>
+</body>
+</html>

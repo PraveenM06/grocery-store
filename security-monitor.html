@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>பாதுகாப்பு & தனியுரிமை | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page-body">
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-title-row">
+      <a href="dashboard.html" class="brand-logo-area">
+        <div class="brand-icon" style="width: 40px; height: 40px; font-size: 1.3rem;">🛡️</div>
+        <div class="brand-text-block">
+          <span class="store-name-display" style="font-size: 1.1rem;">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="admin-badge" data-i18n="sec_title">பாதுகாப்பு & தனியுரிமை கண்காணிப்பு</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button class="btn btn-outline-danger" style="min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="adminLogout()" data-i18n="nav_logout">
+        🚪 வெளியேறு
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Navigation Bar -->
+  <nav class="admin-nav-bar">
+    <ul class="admin-nav-links">
+      <li class="admin-nav-item"><a href="dashboard.html">📊 <span data-i18n="nav_dashboard">முதன்மை பலகை</span></a></li>
+      <li class="admin-nav-item"><a href="products.html">🛍️ <span data-i18n="nav_products">பொருட்கள் மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="stock-management.html">📦 <span data-i18n="nav_stock">கையிருப்பு மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="orders.html">📑 <span data-i18n="nav_orders">முன்பதிவுகள்</span></a></li>
+      <li class="admin-nav-item"><a href="store-settings.html">⚙️ <span data-i18n="nav_settings">கடை அமைப்புகள்</span></a></li>
+      <li class="admin-nav-item"><a href="security-monitor.html" class="active">🛡️ <span data-i18n="nav_security">பாதுகாப்பு & தனியுரிமை</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="admin-container">
+
+    <!-- 1. CUSTOMER PRIVACY SECTION -->
+    <div class="admin-card" style="border-left: 5px solid var(--primary-green);">
+      <div class="admin-card-header">
+        <div>
+          <h2 class="admin-card-title" data-i18n="sec_privacy_rule_title">தானியங்கி வாடிக்கையாளர் தனியுரிமை அமைப்பு (3-Day Privacy System)</h2>
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+            Customer Data Protection & Automated Cleanup Mechanism
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="triggerManualPrivacyCleanup()" data-i18n="sec_btn_run_cleanup">
+          🧹 தனியுரிமை துப்புரவை உடனே இயக்குக
+        </button>
+      </div>
+
+      <div class="alert-box" style="background: #F8FAFC; border: 1px solid var(--border-color); line-height: 1.6;">
+        <p data-i18n="sec_privacy_desc">
+          விதிமுறை: ஒரு முன்பதிவு செய்யப்பட்டு 3 நாட்கள் (72 மணிநேரம்) கடந்தவுடன், வாடிக்கையாளரின் பெயர் மற்றும் அலைபேசி எண் தானாகவே தரவுத்தளத்தில் இருந்து நிரந்தரமாக அழிக்கப்படும். முன்பதிவு எண், பொருட்கள் பட்டியல், தேதி, நிலை மற்றும் மொத்த தொகை மட்டுமே கணக்கு மற்றும் தணிக்கைக்காக வைக்கப்படும்.
+        </p>
+      </div>
+
+      <!-- Privacy Stats Cards -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1.25rem;">
+        <div style="background: var(--bg-color); padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.82rem; color: var(--text-secondary);">மொத்த முன்பதிவுகள் (Total Orders):</div>
+          <div style="font-size: 1.5rem; font-weight: 800;" id="privTotalOrders">0</div>
+        </div>
+        <div style="background: #FEF3C7; padding: 1rem; border-radius: 8px; border: 1px solid #FCD34D;">
+          <div style="font-size: 0.82rem; color: #92400E;">செயலில் உள்ள விவரங்கள் (&lt; 3 Days Active):</div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: #B45309;" id="privActiveOrders">0</div>
+        </div>
+        <div style="background: var(--primary-light); padding: 1rem; border-radius: 8px; border: 1px solid rgba(15, 107, 60, 0.2);">
+          <div style="font-size: 0.82rem; color: var(--primary-dark);">பாதுகாக்கப்பட்டவை (&gt; 3 Days Anonymized):</div>
+          <div style="font-size: 1.5rem; font-weight: 800; color: var(--primary-green);" id="privAnonymizedOrders">0</div>
+        </div>
+      </div>
+
+      <!-- Audit Log Table -->
+      <div style="margin-top: 1.5rem;">
+        <h4 style="font-size: 0.95rem; margin-bottom: 0.5rem; color: var(--text-primary);">தனியுரிமை துப்புரவு தணிக்கை பதிவேடு (Privacy Audit Logs):</h4>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>தேதி & நேரம் (Timestamp)</th>
+                <th>நீக்கப்பட்ட வாடிக்கையாளர் விவரங்கள்</th>
+                <th>காரணம் (Trigger Reason)</th>
+                <th>நிலை (Status)</th>
+              </tr>
+            </thead>
+            <tbody id="privacyAuditTableBody">
+              <!-- Injected via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ADMIN OTP & LOCKOUT SECURITY SECTION -->
+    <div class="admin-card" style="border-left: 5px solid var(--accent-orange);">
+      <div class="admin-card-header">
+        <div>
+          <h2 class="admin-card-title" data-i18n="sec_attempts_info">நிர்வாகி OTP உள்நுழைவு பாதுகாப்பு கண்காணிப்பு</h2>
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem;">
+            Brute-Force Attack Prevention & 4-Hour Lockout Engine
+          </div>
+        </div>
+        <button class="btn btn-outline-danger" onclick="resetSecurityLockout()" data-i18n="sec_btn_reset_lockout">
+          🔓 பாதுகாப்பு முடக்கத்தை மீட்டமை
+        </button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
+        <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;" data-i18n="security_status_label">பாதுகாப்பு நிலை:</div>
+          <div id="secStatusIndicator" style="font-size: 1.2rem; font-weight: 800; color: var(--success-green);" data-i18n="status_active">
+            பாதுகாப்பானது / இயங்குகிறது
+          </div>
+          <div style="margin-top: 0.75rem; font-size: 0.85rem;">
+            <span data-i18n="otp_attempts_left">மீதமுள்ள வாய்ப்புகள்:</span>
+            <strong id="secAttemptsDisplay" style="color: var(--error-red);">10 / 10</strong>
+          </div>
+        </div>
+
+        <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;" data-i18n="countdown_timer_label">முடக்கம் நீங்கும் நேரம் (Visible only to Admin):</div>
+          <div id="secCountdownDisplay" style="font-size: 1.3rem; font-weight: 800; font-family: monospace; color: var(--text-primary);">
+            முடக்கம் ஏதும் இல்லை (No Active Lock)
+          </div>
+          <small style="color: var(--text-secondary); display: block; margin-top: 0.4rem;">
+            10 முறை தவறான OTP உள்ளிட்டால் தானாக 4 மணி நேரம் முடங்கும்.
+          </small>
+        </div>
+
+        <div style="background: #F8FAFC; padding: 1.25rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.25rem;">பரிசோதனைக்கான நடப்பு OTP (Active Testing OTP):</div>
+          <div style="font-size: 1.4rem; font-weight: 800; font-family: monospace; color: #D97706;">
+            7890
+          </div>
+          <small style="color: var(--text-secondary); display: block; margin-top: 0.4rem;">
+            நிர்வாகி உள்நுழைவு பரிசோதனைக்கு இந்த 4 இலக்க OTP-ஐப் பயன்படுத்தலாம்.
+          </small>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    let secCountdownTimer = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!checkAdminAuth(true)) return;
+      refreshPrivacyStats();
+      refreshSecurityMonitor();
+
+      window.addEventListener("languageChanged", () => {
+        refreshPrivacyStats();
+        refreshSecurityMonitor();
+      });
+    });
+
+    function refreshPrivacyStats() {
+      const orders = getOrders();
+      const total = orders.length;
+      let anonymized = 0;
+      let active = 0;
+
+      orders.forEach(o => {
+        if (o.customerName && o.customerName.includes("தனியுரிமை")) {
+          anonymized++;
+        } else {
+          active++;
+        }
+      });
+
+      document.getElementById("privTotalOrders").textContent = total;
+      document.getElementById("privActiveOrders").textContent = active;
+      document.getElementById("privAnonymizedOrders").textContent = anonymized;
+
+      // Render Logs
+      const tbody = document.getElementById("privacyAuditTableBody");
+      let logs = [];
+      try {
+        logs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRIVACY_LOG)) || [];
+      } catch (e) {}
+
+      if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-secondary); padding: 1.5rem;">பதிவேடுகள் எதுவும் இல்லை. அமைப்பு தயாராக உள்ளது.</td></tr>`;
+      } else {
+        tbody.innerHTML = logs.map(l => `
+          <tr>
+            <td>${formatDate(l.timestamp)}</td>
+            <td><strong style="color: var(--primary-green);">${l.ordersAnonymized} வாடிக்கையாளர் விவரங்கள்</strong></td>
+            <td>${l.reason}</td>
+            <td><span class="badge badge-completed">முடிக்கப்பட்டது (Purged)</span></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function triggerManualPrivacyCleanup() {
+      const count = runPrivacyCleanup();
+      refreshPrivacyStats();
+      if (count > 0) {
+        showToast(t("sec_cleanup_success"), "success");
+      } else {
+        showToast("அனைத்து விவரங்களும் ஏற்கனவே தனியுரிமை விதிகளுக்கு இணங்க உள்ளன.", "info");
+      }
+    }
+
+    function refreshSecurityMonitor() {
+      const auth = getAdminAuthState();
+      const now = Date.now();
+
+      const remaining = Math.max(0, 10 - (auth.failedOtpAttempts || 0));
+      document.getElementById("secAttemptsDisplay").textContent = `${remaining} / 10`;
+
+      const statusEl = document.getElementById("secStatusIndicator");
+      const countdownEl = document.getElementById("secCountdownDisplay");
+
+      if (auth.lockedUntil && auth.lockedUntil > now) {
+        statusEl.textContent = t("status_locked");
+        statusEl.style.color = "var(--error-red)";
+
+        if (secCountdownTimer) clearInterval(secCountdownTimer);
+
+        function tick() {
+          const rem = auth.lockedUntil - Date.now();
+          if (rem <= 0) {
+            clearInterval(secCountdownTimer);
+            refreshSecurityMonitor();
+            return;
+          }
+          const h = Math.floor(rem / (1000 * 60 * 60));
+          const m = Math.floor((rem % (1000 * 60 * 60)) / (1000 * 60));
+          const s = Math.floor((rem % (1000 * 60)) / 1000);
+          countdownEl.textContent = `${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
+        }
+
+        tick();
+        secCountdownTimer = setInterval(tick, 1000);
+      } else {
+        statusEl.textContent = t("status_active");
+        statusEl.style.color = "var(--success-green)";
+        countdownEl.textContent = "முடக்கம் ஏதும் இல்லை (No Active Lock)";
+        if (secCountdownTimer) clearInterval(secCountdownTimer);
+      }
+    }
+
+    function resetSecurityLockout() {
+      const auth = getAdminAuthState();
+      auth.failedOtpAttempts = 0;
+      auth.lockedUntil = null;
+      saveAdminAuthState(auth);
+      refreshSecurityMonitor();
+      showToast("பாதுகாப்பு முடக்கம் வெற்றிகரமாக மீட்டமைக்கப்பட்டது!", "success");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>முன்பதிவு மேலாண்மை | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page-body">
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-title-row">
+      <a href="dashboard.html" class="brand-logo-area">
+        <div class="brand-icon" style="width: 40px; height: 40px; font-size: 1.3rem;">📑</div>
+        <div class="brand-text-block">
+          <span class="store-name-display" style="font-size: 1.1rem;">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="admin-badge" data-i18n="order_mgr_title">முன்பதிவு மேலாண்மை (Orders)</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button class="btn btn-outline-danger" style="min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="adminLogout()" data-i18n="nav_logout">
+        🚪 வெளியேறு
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Navigation Bar -->
+  <nav class="admin-nav-bar">
+    <ul class="admin-nav-links">
+      <li class="admin-nav-item"><a href="dashboard.html">📊 <span data-i18n="nav_dashboard">முதன்மை பலகை</span></a></li>
+      <li class="admin-nav-item"><a href="products.html">🛍️ <span data-i18n="nav_products">பொருட்கள் மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="stock-management.html">📦 <span data-i18n="nav_stock">கையிருப்பு மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="orders.html" class="active">📑 <span data-i18n="nav_orders">முன்பதிவுகள்</span></a></li>
+      <li class="admin-nav-item"><a href="store-settings.html">⚙️ <span data-i18n="nav_settings">கடை அமைப்புகள்</span></a></li>
+      <li class="admin-nav-item"><a href="security-monitor.html">🛡️ <span data-i18n="nav_security">பாதுகாப்பு & தனியுரிமை</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="admin-container">
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h2 class="admin-card-title" data-i18n="order_mgr_title">வாடிக்கையாளர் முன்பதிவுகள் பட்டியல்</h2>
+      </div>
+
+      <!-- Filters & Search Toolbar -->
+      <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <!-- Search Input -->
+        <div style="flex: 1; min-width: 280px;">
+          <input 
+            type="text" 
+            id="orderSearchInput" 
+            class="form-input" 
+            data-i18n-placeholder="search_orders_placeholder" 
+            placeholder="முன்பதிவு எண், பெயர் அல்லது அலைபேசியைத் தேடுக..." 
+          />
+        </div>
+
+        <!-- Filter Select -->
+        <div style="min-width: 220px;">
+          <select id="orderFilterSelect" class="form-select">
+            <option value="all" data-i18n="filter_all">அனைத்து முன்பதிவுகள்</option>
+            <option value="retail" data-i18n="filter_retail">சில்லறை மட்டும் (Retail)</option>
+            <option value="wholesale" data-i18n="filter_wholesale">மொத்த விற்பனை மட்டும் (Wholesale)</option>
+            <option value="pending" data-i18n="filter_pending">நிலுவையில் உள்ளவை (Pending)</option>
+            <option value="completed" data-i18n="filter_completed">நிறைவடைந்தவை (Completed)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="col_order_no">முன்பதிவு எண்</th>
+              <th data-i18n="col_customer">வாடிக்கையாளர் பெயர்</th>
+              <th data-i18n="col_mobile">அலைபேசி எண்</th>
+              <th data-i18n="col_type">வகை</th>
+              <th data-i18n="col_date">தேதி & நேரம்</th>
+              <th data-i18n="col_total">மொத்த தொகை</th>
+              <th data-i18n="col_status">நிலை</th>
+              <th>நிலை மாற்றம்</th>
+              <th>செயல்கள்</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <!-- Injected via JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ORDER DETAILS MODAL (ADMIN VIEW) -->
+  <div id="orderDetailsModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 650px;">
+      <div class="modal-header">
+        <h3 class="modal-title" data-i18n="order_details_title">முன்பதிவு முழு விவரங்கள் (நிர்வாக பார்வை)</h3>
+        <button class="modal-close-btn" onclick="closeOrderDetailsModal()">✕</button>
+      </div>
+      <div class="modal-body" id="orderDetailsModalBody">
+        <!-- Rendered via JS -->
+      </div>
+      <div style="padding: 1rem 1.5rem; background: #F8FAFC; border-top: 1px solid var(--border-color); display: flex; justify-content: flex-end; gap: 0.75rem;">
+        <button class="btn btn-primary" onclick="printSlip()"><span class="btn-icon">🖨️</span> <span data-i18n="print_btn">ரசீதை அச்சிடுக (Print Slip)</span></button>
+        <button class="btn btn-secondary" onclick="closeOrderDetailsModal()" data-i18n="close">மூடு</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    let activeViewingOrder = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!checkAdminAuth(true)) return;
+      renderOrdersTable();
+
+      document.getElementById("orderSearchInput").addEventListener("input", renderOrdersTable);
+      document.getElementById("orderFilterSelect").addEventListener("change", renderOrdersTable);
+
+      window.addEventListener("languageChanged", () => {
+        renderOrdersTable();
+      });
+    });
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("ordersTableBody");
+      const search = document.getElementById("orderSearchInput").value.toLowerCase().trim();
+      const filter = document.getElementById("orderFilterSelect").value;
+      const lang = getCurrentLanguage();
+
+      let orders = getOrders();
+
+      // Apply Filters
+      if (filter === "retail") {
+        orders = orders.filter(o => o.type === "retail");
+      } else if (filter === "wholesale") {
+        orders = orders.filter(o => o.type === "wholesale");
+      } else if (filter === "pending") {
+        orders = orders.filter(o => o.status === "pending" || o.status === "preparing");
+      } else if (filter === "completed") {
+        orders = orders.filter(o => o.status === "completed");
+      }
+
+      // Apply Search (Order Number, Customer Name, Mobile)
+      if (search) {
+        orders = orders.filter(o => 
+          (o.orderNo && o.orderNo.toLowerCase().includes(search)) ||
+          (o.orderId && o.orderId.toLowerCase().includes(search)) ||
+          (o.customerName && o.customerName.toLowerCase().includes(search)) ||
+          (o.mobile && o.mobile.toLowerCase().includes(search))
+        );
+      }
+
+      if (orders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding: 2.5rem; color: var(--text-secondary);">முன்பதிவுகள் எதுவும் இல்லை.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(order => {
+        const typeLabel = order.type === "retail" ? t("type_retail") : t("type_wholesale");
+        const statusLabel = t("status_" + order.status) || order.status;
+
+        return `
+          <tr>
+            <td><strong>${order.orderNo}</strong></td>
+            <td>${order.customerName}</td>
+            <td><code>${order.mobile}</code></td>
+            <td><span class="badge ${order.type === 'retail' ? 'badge-retail' : 'badge-wholesale'}">${typeLabel}</span></td>
+            <td>${formatDate(order.createdAt)}</td>
+            <td><strong style="color: var(--primary-green);">${formatCurrency(order.total)}</strong></td>
+            <td><span class="badge badge-${order.status}">${statusLabel}</span></td>
+            <td>
+              <select class="form-select" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;" onchange="updateOrderStatus('${order.orderId || order.orderNo}', this.value)">
+                <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>${t('status_pending')}</option>
+                <option value="preparing" ${order.status === 'preparing' ? 'selected' : ''}>${t('status_preparing')}</option>
+                <option value="ready_for_pickup" ${order.status === 'ready_for_pickup' ? 'selected' : ''}>${t('status_ready_pickup')}</option>
+                <option value="completed" ${order.status === 'completed' ? 'selected' : ''}>${t('status_completed')}</option>
+              </select>
+            </td>
+            <td>
+              <div style="display: flex; gap: 0.35rem;">
+                <button class="btn btn-action btn-action-primary" onclick="viewOrderDetails('${order.orderId || order.orderNo}')" title="View Details">
+                  👁️ பார்வை
+                </button>
+                <button class="btn btn-action btn-action-danger" onclick="deleteOrder('${order.orderId || order.orderNo}')" title="Delete">
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const orders = getOrders();
+      const order = orders.find(o => (o.orderId === orderId || o.orderNo === orderId));
+      if (order) {
+        order.status = newStatus;
+        saveOrders(orders);
+        renderOrdersTable();
+        showToast("Order status updated!", "success");
+      }
+    }
+
+    function deleteOrder(orderId) {
+      if (confirm("Are you sure you want to delete this order?")) {
+        let orders = getOrders();
+        orders = orders.filter(o => (o.orderId !== orderId && o.orderNo !== orderId));
+        saveOrders(orders);
+        renderOrdersTable();
+        showToast("Order deleted", "info");
+      }
+    }
+
+    function viewOrderDetails(orderId) {
+      const orders = getOrders();
+      const order = orders.find(o => (o.orderId === orderId || o.orderNo === orderId));
+      if (!order) return;
+
+      activeViewingOrder = order;
+      const lang = getCurrentLanguage();
+      const modalBody = document.getElementById("orderDetailsModalBody");
+
+      modalBody.innerHTML = `
+        <div style="background: #F8FAFC; padding: 1rem; border-radius: 8px; margin-bottom: 1.25rem; border: 1px solid var(--border-color);">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; font-size: 0.92rem;">
+            <div><strong>${t('order_number_label')}</strong> <span class="order-highlight">${order.orderNo}</span></div>
+            <div><strong>${t('order_date_label')}</strong> ${formatDate(order.createdAt)}</div>
+            <div><strong>வாடிக்கையாளர் பெயர்:</strong> ${order.customerName}</div>
+            <div><strong>அலைபேசி எண்:</strong> ${order.mobile}</div>
+            <div><strong>முன்பதிவு வகை:</strong> <span class="badge ${order.type === 'retail' ? 'badge-retail' : 'badge-wholesale'}">${order.type === 'retail' ? t('type_retail') : t('type_wholesale')}</span></div>
+            <div><strong>தற்போதைய நிலை:</strong> <span class="badge badge-${order.status}">${t('status_' + order.status) || order.status}</span></div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;" data-i18n="items_ordered">${t('items_ordered')}</h4>
+        <table class="data-table" style="margin-bottom: 1rem;">
+          <thead>
+            <tr>
+              <th data-i18n="item_name">${t('item_name')}</th>
+              <th style="text-align: center;" data-i18n="item_qty">${t('item_qty')}</th>
+              <th style="text-align: right;">விலை (₹)</th>
+              <th style="text-align: right;">மொத்தம் (₹)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${order.products.map(p => `
+              <tr>
+                <td>${lang === 'ta' ? p.nameTa : p.nameEn}</td>
+                <td style="text-align: center; font-weight: bold;">${p.qty}</td>
+                <td style="text-align: right;">${formatCurrency(p.price)}</td>
+                <td style="text-align: right;"><strong>${formatCurrency(p.qty * p.price)}</strong></td>
+              </tr>
+            `).join('')}
+          </tbody>
+          <tfoot>
+            <tr style="background: #F8FAFC; font-size: 1.05rem;">
+              <td colspan="3" style="text-align: right; font-weight: bold;">${t('cart_total')}</td>
+              <td style="text-align: right; font-weight: 800; color: var(--primary-green);">${formatCurrency(order.total)}</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <!-- Printable Slip Container for Printing -->
+        <div id="printableSlip" class="print-only">
+          <div class="slip-header">
+            <div class="slip-store-name">${t('store_title')}</div>
+            <div class="slip-badge">${t('pickup_only_badge')}</div>
+            <div class="slip-address">${t('store_address_label')} 45 Bazzar Street Sankarapuram Kallakurichi District</div>
+          </div>
+          <div class="slip-meta-grid">
+            <div class="slip-meta-item">
+              <span class="slip-meta-label">${t('order_number_label')}</span>
+              <span class="slip-meta-val">${order.orderNo}</span>
+            </div>
+            <div class="slip-meta-item">
+              <span class="slip-meta-label">${t('order_date_label')}</span>
+              <span class="slip-meta-val">${formatDate(order.createdAt)}</span>
+            </div>
+          </div>
+          <table class="slip-table">
+            <thead>
+              <tr>
+                <th>${t('item_name')}</th>
+                <th style="text-align: center;">${t('item_qty')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${order.products.map(p => `
+                <tr>
+                  <td>${lang === 'ta' ? p.nameTa : p.nameEn}</td>
+                  <td style="text-align: center; font-weight: bold;">${p.qty}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+          <div class="slip-notice-box">
+            ${t('pickup_rule_slip')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("orderDetailsModal").classList.add("modal-open");
+    }
+
+    function closeOrderDetailsModal() {
+      document.getElementById("orderDetailsModal").classList.remove("modal-open");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>நிர்வாகி உள்நுழைவு | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page-body" style="display: flex; flex-direction: column; min-height: 100vh;">
+
+  <!-- Minimal Top Header for Admin Login -->
+  <header style="background: #FFFFFF; border-bottom: 1px solid var(--border-color); padding: 0.8rem 1.5rem;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" class="brand-logo-area">
+        <div class="brand-icon">🏪</div>
+        <div class="brand-text-block">
+          <span class="store-name-display">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="store-tagline-text" data-i18n="admin_login_subtitle">கடை நிர்வாகம் மற்றும் பாதுகாப்பு தளம்</span>
+        </div>
+      </a>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login Container -->
+  <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1rem;">
+    <div class="modal-card" style="max-width: 460px; width: 100%; border: 1px solid var(--border-color); box-shadow: var(--shadow-lg);">
+      
+      <!-- STEP 1: USERNAME & PASSWORD -->
+      <div id="loginStepCredentials">
+        <div class="modal-header" style="background-color: var(--primary-light);">
+          <div>
+            <h2 class="modal-title" data-i18n="admin_login_title">நிர்வாகி உள்நுழைவு</h2>
+            <div style="font-size: 0.8rem; color: var(--text-secondary);" data-i18n="admin_login_subtitle">கடை நிர்வாகம் மற்றும் பாதுகாப்பு தளம்</div>
+          </div>
+          <span style="font-size: 1.5rem;">🔐</span>
+        </div>
+
+        <div class="modal-body">
+          <div class="alert-box" style="background-color: #F8FAFC; border: 1px dashed #CBD5E1; font-size: 0.85rem; margin-bottom: 1.25rem;">
+            <strong>💡 Demo Admin Credentials:</strong><br>
+            Username: <code style="background: #E2E8F0; padding: 2px 5px; border-radius: 4px;">admin</code> | 
+            Password: <code style="background: #E2E8F0; padding: 2px 5px; border-radius: 4px;">murali123</code>
+          </div>
+
+          <form id="adminLoginForm" onsubmit="handleCredentialsSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="adminUsername" data-i18n="label_username">நிர்வாக பயனர் பெயர்:</label>
+              <input type="text" id="adminUsername" class="form-input" required value="admin" placeholder="admin" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="adminPassword" data-i18n="label_password">கடவுச்சொல்:</label>
+              <input type="password" id="adminPassword" class="form-input" required value="murali123" placeholder="••••••••" />
+            </div>
+
+            <div id="credError" class="field-error" style="margin-bottom: 1rem;"></div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btn_login">
+              அடுத்து செல்ல (OTP பெற) ➔
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- STEP 2: OTP VERIFICATION & LOCKOUT MONITOR -->
+      <div id="loginStepOtp" style="display: none;">
+        <div class="modal-header" style="background-color: var(--accent-light);">
+          <div>
+            <h2 class="modal-title" style="color: #B45309;" data-i18n="otp_screen_title">இருபடி பாதுகாப்பு சரிபார்ப்பு (OTP)</h2>
+            <div style="font-size: 0.8rem; color: #78350F;" data-i18n="otp_screen_subtitle">பதிவு செய்யப்பட்ட சாதனத்திற்கான OTP</div>
+          </div>
+          <span style="font-size: 1.5rem;">📲</span>
+        </div>
+
+        <div class="modal-body">
+          <!-- Security Status & Lockout Info -->
+          <div id="lockoutAlertBox" class="alert-box alert-danger" style="display: none;">
+            <div style="font-weight: 700; font-size: 0.95rem;" data-i18n="status_locked">கணக்கு 4 மணி நேரம் முடக்கப்பட்டுள்ளது!</div>
+            <div style="margin-top: 0.5rem; font-size: 0.9rem;">
+              <span data-i18n="countdown_timer_label">முடக்கம் நீங்கும் நேரம்:</span>
+              <strong id="lockoutCountdownText" style="font-family: monospace; font-size: 1.15rem; color: #9B1C1C; display: block; margin-top: 0.2rem;">04:00:00</strong>
+            </div>
+          </div>
+
+          <div id="otpActiveControls">
+            <div class="alert-box alert-warning">
+              <div>
+                <span data-i18n="security_status_label">பாதுகாப்பு நிலை:</span> 
+                <strong data-i18n="status_active" style="color: var(--success-green);">பாதுகாப்பானது / இயங்குகிறது</strong>
+              </div>
+              <div style="margin-top: 0.4rem;">
+                <span data-i18n="otp_attempts_left">மீதமுள்ள வாய்ப்புகள்:</span> 
+                <strong id="attemptsRemainingText" style="color: var(--error-red); font-size: 1.05rem;">10 / 10</strong>
+              </div>
+              <div style="margin-top: 0.5rem; font-size: 0.82rem; color: #92400E;">
+                <span data-i18n="otp_demo_hint">பரிசோதனைக்கான ரகசிய OTP: </span> 
+                <strong style="background: #FEF3C7; padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 0.95rem;">7890</strong>
+              </div>
+            </div>
+
+            <form id="adminOtpForm" onsubmit="handleOtpSubmit(event)">
+              <div class="form-group">
+                <label class="form-label" for="otpInput" data-i18n="label_otp">OTP குறியீடு (4 இலக்கங்கள்):</label>
+                <input 
+                  type="text" 
+                  id="otpInput" 
+                  class="form-input" 
+                  maxlength="4" 
+                  required 
+                  style="letter-spacing: 0.5rem; text-align: center; font-size: 1.5rem; font-weight: 800;" 
+                  placeholder="••••" 
+                  autocomplete="off" 
+                />
+              </div>
+
+              <div id="otpError" class="field-error" style="margin-bottom: 1rem;"></div>
+
+              <div style="display: flex; gap: 0.75rem;">
+                <button type="button" class="btn btn-secondary" onclick="backToCredentials()" data-i18n="btn_cancel">ரத்து செய்</button>
+                <button type="submit" class="btn btn-accent" style="flex: 1;" data-i18n="btn_verify_otp">OTP சரிபார்த்து நுழையவும்</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer style="text-align: center; padding: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); background: #FFFFFF; border-top: 1px solid var(--border-color);">
+    © 2026 Muralisankar Provisional Store. Store Management & Security System.
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    let countdownInterval = null;
+
+    document.addEventListener("DOMContentLoaded", () => {
+      checkLockoutState();
+    });
+
+    function checkLockoutState() {
+      const auth = getAdminAuthState();
+      const now = Date.now();
+
+      if (auth.lockedUntil && auth.lockedUntil > now) {
+        showLockoutUI(auth.lockedUntil);
+      } else {
+        if (auth.lockedUntil && auth.lockedUntil <= now) {
+          // Lock expired, reset failed attempts
+          auth.lockedUntil = null;
+          auth.failedOtpAttempts = 0;
+          saveAdminAuthState(auth);
+        }
+        hideLockoutUI();
+      }
+    }
+
+    function handleCredentialsSubmit(e) {
+      e.preventDefault();
+      const u = document.getElementById("adminUsername").value.trim();
+      const p = document.getElementById("adminPassword").value.trim();
+      const errEl = document.getElementById("credError");
+      errEl.textContent = "";
+
+      // Check standard admin credentials
+      if (u === "admin" && p === "murali123") {
+        document.getElementById("loginStepCredentials").style.display = "none";
+        document.getElementById("loginStepOtp").style.display = "block";
+        updateAttemptsUI();
+        checkLockoutState();
+        document.getElementById("otpInput").focus();
+      } else {
+        errEl.textContent = t("err_invalid_creds");
+      }
+    }
+
+    function backToCredentials() {
+      document.getElementById("loginStepCredentials").style.display = "block";
+      document.getElementById("loginStepOtp").style.display = "none";
+    }
+
+    function handleOtpSubmit(e) {
+      e.preventDefault();
+      const auth = getAdminAuthState();
+      const now = Date.now();
+
+      if (auth.lockedUntil && auth.lockedUntil > now) {
+        showToast(t("err_locked"), "error");
+        return;
+      }
+
+      const inputOtp = document.getElementById("otpInput").value.trim();
+      const otpErr = document.getElementById("otpError");
+      otpErr.textContent = "";
+
+      // Valid OTP check (default "7890")
+      if (inputOtp === (auth.currentOtp || "7890")) {
+        // Successful Login!
+        auth.isLoggedIn = true;
+        auth.failedOtpAttempts = 0;
+        auth.lockedUntil = null;
+        saveAdminAuthState(auth);
+        showToast(t("success"), "success");
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 500);
+      } else {
+        // Failed attempt
+        auth.failedOtpAttempts = (auth.failedOtpAttempts || 0) + 1;
+        
+        if (auth.failedOtpAttempts >= 10) {
+          // Lock account for 4 hours
+          auth.lockedUntil = now + (4 * 60 * 60 * 1000);
+          saveAdminAuthState(auth);
+          showLockoutUI(auth.lockedUntil);
+          showToast(t("err_locked"), "error");
+        } else {
+          saveAdminAuthState(auth);
+          updateAttemptsUI();
+          otpErr.textContent = t("err_invalid_otp");
+          document.getElementById("otpInput").value = "";
+          document.getElementById("otpInput").focus();
+        }
+      }
+    }
+
+    function updateAttemptsUI() {
+      const auth = getAdminAuthState();
+      const remaining = Math.max(0, 10 - (auth.failedOtpAttempts || 0));
+      const el = document.getElementById("attemptsRemainingText");
+      if (el) {
+        el.textContent = `${remaining} / 10`;
+      }
+    }
+
+    function showLockoutUI(lockedUntil) {
+      const alertBox = document.getElementById("lockoutAlertBox");
+      const activeControls = document.getElementById("otpActiveControls");
+      const countdownText = document.getElementById("lockoutCountdownText");
+
+      if (alertBox) alertBox.style.display = "block";
+      if (activeControls) activeControls.style.display = "none";
+
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      function updateCountdown() {
+        const remainingMs = lockedUntil - Date.now();
+        if (remainingMs <= 0) {
+          clearInterval(countdownInterval);
+          checkLockoutState();
+          return;
+        }
+
+        const hours = Math.floor(remainingMs / (1000 * 60 * 60));
+        const minutes = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((remainingMs % (1000 * 60)) / 1000);
+
+        countdownText.textContent = 
+          `${String(hours).padStart(2, '0')}h : ${String(minutes).padStart(2, '0')}m : ${String(seconds).padStart(2, '0')}s`;
+      }
+
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+    function hideLockoutUI() {
+      const alertBox = document.getElementById("lockoutAlertBox");
+      const activeControls = document.getElementById("otpActiveControls");
+      if (alertBox) alertBox.style.display = "none";
+      if (activeControls) activeControls.style.display = "block";
+      if (countdownInterval) clearInterval(countdownInterval);
+      updateAttemptsUI();
+    }
+  </script>
+</body>
+</html>

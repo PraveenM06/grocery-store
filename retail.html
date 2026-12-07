@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>சில்லறை விற்பனை | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar">
+    <div class="container top-notice-content">
+      <div class="notice-badges-group">
+        <span class="pill-badge pill-orange" data-i18n="pickup_only_badge">கடையில் நேரடி விநியோகம் மட்டுமே</span>
+        <span class="pill-badge pill-green" data-i18n="orders_24x7_badge">24x7 முன்பதிவு ஏற்றுக்கொள்ளப்படும்</span>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo-area">
+        <div class="brand-icon">🛒</div>
+        <div class="brand-text-block">
+          <span class="store-name-display">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="store-tagline-text" data-i18n="nav_retail">சில்லறை விற்பனை அங்காடி</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link" data-i18n="nav_home">முகப்பு</a>
+        <a href="retail.html" class="nav-link active" data-i18n="nav_retail">சில்லறை விற்பனை</a>
+        <a href="wholesale.html" class="nav-link nav-link-wholesale" data-i18n="nav_wholesale">மொத்த விற்பனை</a>
+        <a href="index.html#contact-section" class="nav-link" data-i18n="nav_contact">தொடர்பு</a>
+        <a href="admin.html" class="nav-link" data-i18n="nav_admin">நிர்வாகி</a>
+        <button class="nav-cart-btn btn-cart-trigger">
+          <span>🛒</span>
+          <span data-i18n="nav_cart">கூடை</span>
+          <span class="cart-count-badge" style="display: none;">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Banner -->
+  <section style="background: linear-gradient(135deg, var(--primary-green), var(--primary-dark)); color: #fff; padding: 2rem 0;">
+    <div class="container">
+      <h1 style="font-size: 2rem; margin-bottom: 0.4rem;" data-i18n="nav_retail">சில்லறை விற்பனை அங்காடி</h1>
+      <p style="color: #E2E8F0; font-size: 0.95rem;" data-i18n="store_tagline">தினசரி இல்லத் தேவைகளுக்கான தூய முதல் தர மளிகைப் பொருட்கள்</p>
+    </div>
+  </section>
+
+  <!-- Search & Category Filters -->
+  <section class="filter-search-section">
+    <div class="container">
+      <div class="search-box-wrapper">
+        <span class="search-icon-glass">🔍</span>
+        <input type="text" id="retailSearchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="பொருளின் பெயர் அல்லது வகையைத் தேடுக..." />
+      </div>
+
+      <div class="category-pills-bar">
+        <button class="cat-pill active" data-category="all" data-i18n="cat_all">அனைத்தும்</button>
+        <button class="cat-pill" data-category="rice" data-i18n="cat_rice">🌾 அரிசி வகைகள்</button>
+        <button class="cat-pill" data-category="pulses" data-i18n="cat_pulses">🥣 பருப்பு வகைகள்</button>
+        <button class="cat-pill" data-category="oil" data-i18n="cat_oil">🛢️ எண்ணெய் வகைகள்</button>
+        <button class="cat-pill" data-category="spices" data-i18n="cat_spices">🌶️ மசாலா பொருட்கள்</button>
+        <button class="cat-pill" data-category="sugar" data-i18n="cat_sugar">🍯 சர்க்கரை & வெல்லம்</button>
+        <button class="cat-pill" data-category="flour" data-i18n="cat_flour">🌾 மாவு வகைகள்</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Main Grid -->
+  <main class="products-section">
+    <div class="container">
+      <div class="product-grid" id="retailProductsGrid">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-bottom">
+      © 2026 Muralisankar Provisional Store. 45 Bazzar Street Sankarapuram. Store Pickup Only.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderRetailProducts();
+
+      // Category Pill Click
+      document.querySelectorAll(".cat-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          const category = pill.getAttribute("data-category");
+          renderRetailProducts(category, document.getElementById("retailSearchInput").value);
+        });
+      });
+
+      // Search Input
+      document.getElementById("retailSearchInput").addEventListener("input", (e) => {
+        const activeCat = document.querySelector(".cat-pill.active")?.getAttribute("data-category") || "all";
+        renderRetailProducts(activeCat, e.target.value);
+      });
+
+      window.addEventListener("languageChanged", () => {
+        const activeCat = document.querySelector(".cat-pill.active")?.getAttribute("data-category") || "all";
+        renderRetailProducts(activeCat, document.getElementById("retailSearchInput").value);
+      });
+    });
+
+    function renderRetailProducts(category = "all", searchQuery = "") {
+      const grid = document.getElementById("retailProductsGrid");
+      if (!grid) return;
+
+      const lang = getCurrentLanguage();
+      let products = getProducts().filter(p => p.showRetail);
+
+      if (category !== "all") {
+        products = products.filter(p => p.category === category);
+      }
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        products = products.filter(p => 
+          (p.nameTa && p.nameTa.toLowerCase().includes(q)) || 
+          (p.nameEn && p.nameEn.toLowerCase().includes(q)) ||
+          (p.category && p.category.toLowerCase().includes(q))
+        );
+      }
+
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
+            <p style="color: var(--text-secondary); font-size: 1.15rem;">${t('no_products_found')}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = products.map(prod => {
+        const title = lang === "ta" ? prod.nameTa : prod.nameEn;
+        const isLowStock = prod.retailStock > 0 && prod.retailStock < 20;
+        const isOutOfStock = prod.retailStock <= 0;
+
+        let stockBadgeHtml = `<span class="badge-stock-float badge-in-stock">${t('stock_avail')} ${prod.retailStock}</span>`;
+        if (isOutOfStock) {
+          stockBadgeHtml = `<span class="badge-stock-float badge-low-stock">${t('stock_out')}</span>`;
+        } else if (isLowStock) {
+          stockBadgeHtml = `<span class="badge-stock-float badge-low-stock">⚠️ ${t('stock_low')} (${prod.retailStock})</span>`;
+        }
+
+        return `
+          <div class="product-card">
+            <div class="product-image-wrap">
+              <img src="${prod.image}" alt="${title}" class="product-card-img" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+              ${stockBadgeHtml}
+            </div>
+            <div class="product-info-wrap">
+              <span class="product-cat-tag">${prod.category}</span>
+              <h3 class="product-title-ta">${prod.nameTa}</h3>
+              <p class="product-title-en">${prod.nameEn}</p>
+              
+              <div class="product-pricing-row">
+                <div class="price-box">
+                  <span class="price-caption">${t('price_retail')}</span>
+                  <span class="price-main">${formatCurrency(prod.retailPrice)}</span>
+                </div>
+                <div class="stock-indicator">
+                  ${t('stock_avail')} <strong>${prod.retailStock}</strong> ${lang === 'ta' ? (prod.unitTa || 'அளவு') : (prod.unitEn || 'Qty')}
+                </div>
+              </div>
+
+              <div class="card-action-bar">
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="stepQty('retail-qty-${prod.id}', -1)">-</button>
+                  <span class="qty-display" id="retail-qty-${prod.id}">1</span>
+                  <button class="qty-btn" onclick="stepQty('retail-qty-${prod.id}', 1)">+</button>
+                </div>
+                <button class="btn btn-add-cart-card" ${isOutOfStock ? 'disabled' : ''} onclick="handleAddToCartClick('${prod.id}', 'retail', 'retail-qty-${prod.id}')">
+                  ${isOutOfStock ? t('stock_out') : ('🛒 ' + t('btn_add_cart'))}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stepQty(elementId, delta) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      let val = parseInt(el.textContent, 10) || 1;
+      val = Math.max(1, val + delta);
+      el.textContent = val;
+    }
+
+    function handleAddToCartClick(productId, type, qtyElementId) {
+      const el = document.getElementById(qtyElementId);
+      const qty = el ? parseInt(el.textContent, 10) || 1 : 1;
+      addToCart(productId, type, qty);
+    }
+  </script>
+</body>
+</html>

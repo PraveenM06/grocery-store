@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>கையிருப்பு மேலாண்மை | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page-body">
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-title-row">
+      <a href="dashboard.html" class="brand-logo-area">
+        <div class="brand-icon" style="width: 40px; height: 40px; font-size: 1.3rem;">📦</div>
+        <div class="brand-text-block">
+          <span class="store-name-display" style="font-size: 1.1rem;">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="admin-badge" data-i18n="nav_stock">கையிருப்பு மேலாண்மை (Stock Management)</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button class="btn btn-outline-danger" style="min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="adminLogout()" data-i18n="nav_logout">
+        🚪 வெளியேறு
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Navigation Bar -->
+  <nav class="admin-nav-bar">
+    <ul class="admin-nav-links">
+      <li class="admin-nav-item"><a href="dashboard.html">📊 <span data-i18n="nav_dashboard">முதன்மை பலகை</span></a></li>
+      <li class="admin-nav-item"><a href="products.html">🛍️ <span data-i18n="nav_products">பொருட்கள் மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="stock-management.html" class="active">📦 <span data-i18n="nav_stock">கையிருப்பு மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="orders.html">📑 <span data-i18n="nav_orders">முன்பதிவுகள்</span></a></li>
+      <li class="admin-nav-item"><a href="store-settings.html">⚙️ <span data-i18n="nav_settings">கடை அமைப்புகள்</span></a></li>
+      <li class="admin-nav-item"><a href="security-monitor.html">🛡️ <span data-i18n="nav_security">பாதுகாப்பு & தனியுரிமை</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="admin-container">
+
+    <!-- Stock Rules Notice Card -->
+    <div class="alert-box alert-warning" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <strong>📌 <span data-i18n="stock_title">கையிருப்பு விதிகள்:</span></strong>
+        <span data-i18n="stock_rule_desc">சில்லறை கையிருப்பு 20 க்குக் கீழேயும், மொத்த கையிருப்பு 50 க்குக் கீழேயும் சென்றால் சிவப்பு எச்சரிக்கை காட்டப்படும்.</span>
+      </div>
+      <button class="btn btn-accent" style="min-height: 38px; padding: 0.4rem 0.9rem;" onclick="openTransferModal()">
+        🔄 இருப்பு பரிமாற்றம் (Transfer)
+      </button>
+    </div>
+
+    <!-- Stock Table Card -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <h2 class="admin-card-title" data-i18n="stock_title">கையிருப்பு மேலாண்மை & இருப்பு பரிமாற்றம்</h2>
+        <div style="max-width: 300px; width: 100%;">
+          <input type="text" id="stockSearchInput" class="form-input" data-i18n-placeholder="search_placeholder" placeholder="பொருளைத் தேடுக..." />
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="prod_id">குறியீடு</th>
+              <th data-i18n="item_name">பொருளின் பெயர்</th>
+              <th data-i18n="prod_retail_stock">சில்லறை கையிருப்பு</th>
+              <th>சில்லறை செயல்கள்</th>
+              <th data-i18n="prod_wholesale_stock">மொத்த கையிருப்பு</th>
+              <th>மொத்த செயல்கள்</th>
+              <th data-i18n="col_status">எச்சரிக்கை நிலை</th>
+              <th>பரிமாற்றம்</th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody">
+            <!-- Injected via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- STOCK TRANSFER MODAL -->
+  <div id="transferModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">🔄 இருப்பு பரிமாற்றம் (Stock Transfer)</h3>
+        <button class="modal-close-btn" onclick="closeTransferModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="transferForm" onsubmit="handleTransferSubmit(event)">
+          <div class="form-group">
+            <label class="form-label" for="transferProdSelect">பொருள் தேர்வு (Select Product):</label>
+            <select id="transferProdSelect" class="form-select" required onchange="updateTransferInfo()">
+              <!-- Injected via JS -->
+            </select>
+          </div>
+
+          <div id="transferCurrentStockInfo" class="alert-box" style="background: #F8FAFC; border: 1px solid var(--border-color); font-size: 0.88rem;">
+            <!-- Current Stock Stats -->
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="transferDirection">பரிமாற்ற திசை (Direction):</label>
+            <select id="transferDirection" class="form-select" required>
+              <option value="who_to_ret" data-i18n="action_who_to_ret">மொத்தம் ➔ சில்லறை மாற்றுக (Wholesale ➔ Retail)</option>
+              <option value="ret_to_who" data-i18n="action_ret_to_who">சில்லறை ➔ மொத்தம் மாற்றுக (Retail ➔ Wholesale)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="transferQtyInput" data-i18n="transfer_qty_label">பரிமாற்ற வேண்டிய அளவு:</label>
+            <input type="number" id="transferQtyInput" class="form-input" min="1" required placeholder="10" />
+            <div id="transferError" class="field-error"></div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-secondary" onclick="closeTransferModal()" data-i18n="btn_cancel">ரத்து செய்</button>
+            <button type="submit" class="btn btn-primary" data-i18n="btn_transfer">பரிமாற்றத்தை உறுதி செய்</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!checkAdminAuth(true)) return;
+      renderStockTable();
+
+      document.getElementById("stockSearchInput").addEventListener("input", renderStockTable);
+      window.addEventListener("languageChanged", () => {
+        renderStockTable();
+      });
+    });
+
+    function renderStockTable() {
+      const tbody = document.getElementById("stockTableBody");
+      const search = document.getElementById("stockSearchInput").value.toLowerCase().trim();
+      const lang = getCurrentLanguage();
+
+      let products = getProducts();
+
+      if (search) {
+        products = products.filter(p => 
+          (p.nameTa && p.nameTa.toLowerCase().includes(search)) ||
+          (p.nameEn && p.nameEn.toLowerCase().includes(search)) ||
+          (p.id && p.id.toLowerCase().includes(search))
+        );
+      }
+
+      if (products.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding: 2.5rem; color: var(--text-secondary);">${t('no_products_found')}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = products.map(p => {
+        const title = lang === "ta" ? p.nameTa : p.nameEn;
+        const isRetailLow = p.retailStock < 20;
+        const isWholesaleLow = p.wholesaleStock < 50;
+        const hasAnyLow = isRetailLow || isWholesaleLow;
+
+        let statusBadge = `<span class="badge badge-ready_for_pickup">${t('stock_status_normal')}</span>`;
+        if (hasAnyLow) {
+          statusBadge = `<span class="badge badge-low-stock">🚨 ${t('stock_status_low')}</span>`;
+        }
+
+        return `
+          <tr>
+            <td><code>${p.id}</code></td>
+            <td>
+              <strong>${title}</strong><br>
+              <small style="color: var(--text-secondary);">${lang === 'ta' ? p.nameEn : p.nameTa}</small>
+            </td>
+            <!-- Retail Stock -->
+            <td>
+              <span style="font-size: 1.15rem; font-weight: 800; color: ${isRetailLow ? 'var(--error-red)' : 'var(--primary-green)'};">
+                ${p.retailStock}
+              </span>
+              ${isRetailLow ? '<span style="color: var(--error-red); font-size: 0.75rem; font-weight:bold;"><br>⚠️ &lt; 20 Alert</span>' : ''}
+            </td>
+            <!-- Retail Quick Actions -->
+            <td>
+              <div style="display: flex; gap: 0.25rem;">
+                <button class="btn btn-action" onclick="adjustStock('${p.id}', 'retailStock', 5)" title="Add 5 Retail">+5</button>
+                <button class="btn btn-action" onclick="adjustStock('${p.id}', 'retailStock', -5)" title="Reduce 5 Retail">-5</button>
+              </div>
+            </td>
+            <!-- Wholesale Stock -->
+            <td>
+              <span style="font-size: 1.15rem; font-weight: 800; color: ${isWholesaleLow ? 'var(--error-red)' : '#D97706'};">
+                ${p.wholesaleStock}
+              </span>
+              ${isWholesaleLow ? '<span style="color: var(--error-red); font-size: 0.75rem; font-weight:bold;"><br>⚠️ &lt; 50 Alert</span>' : ''}
+            </td>
+            <!-- Wholesale Quick Actions -->
+            <td>
+              <div style="display: flex; gap: 0.25rem;">
+                <button class="btn btn-action" onclick="adjustStock('${p.id}', 'wholesaleStock', 10)" title="Add 10 Wholesale">+10</button>
+                <button class="btn btn-action" onclick="adjustStock('${p.id}', 'wholesaleStock', -10)" title="Reduce 10 Wholesale">-10</button>
+              </div>
+            </td>
+            <!-- Low Stock Status -->
+            <td>${statusBadge}</td>
+            <!-- Transfer Button -->
+            <td>
+              <button class="btn btn-action btn-action-primary" onclick="openTransferModalForProduct('${p.id}')">
+                🔄 பரிமாற்று
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Direct Stock Adjustment (+ / -) with Negative Stock Prevention!
+    function adjustStock(productId, stockField, delta) {
+      const products = getProducts();
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+
+      const currentVal = Number(p[stockField]) || 0;
+      const newVal = currentVal + delta;
+
+      // Validation Rule: Prevent Negative Stock
+      if (newVal < 0) {
+        showToast(t("err_negative_stock"), "error");
+        return;
+      }
+
+      p[stockField] = newVal;
+      saveProducts(products);
+      renderStockTable();
+      showToast(t("success"), "success");
+    }
+
+    // Stock Transfer Logic
+    function openTransferModal() {
+      populateProductSelect();
+      document.getElementById("transferError").textContent = "";
+      document.getElementById("transferModal").classList.add("modal-open");
+    }
+
+    function openTransferModalForProduct(prodId) {
+      openTransferModal();
+      document.getElementById("transferProdSelect").value = prodId;
+      updateTransferInfo();
+    }
+
+    function closeTransferModal() {
+      document.getElementById("transferModal").classList.remove("modal-open");
+    }
+
+    function populateProductSelect() {
+      const select = document.getElementById("transferProdSelect");
+      const products = getProducts();
+      const lang = getCurrentLanguage();
+
+      select.innerHTML = products.map(p => `
+        <option value="${p.id}">${lang === 'ta' ? p.nameTa : p.nameEn} (${p.id})</option>
+      `).join('');
+
+      updateTransferInfo();
+    }
+
+    function updateTransferInfo() {
+      const select = document.getElementById("transferProdSelect");
+      const prod = getProductById(select.value);
+      const infoBox = document.getElementById("transferCurrentStockInfo");
+      if (!prod) return;
+
+      infoBox.innerHTML = `
+        <div><strong>தற்போதைய சில்லறை இருப்பு (Retail):</strong> ${prod.retailStock}</div>
+        <div><strong>தற்போதைய மொத்த இருப்பு (Wholesale):</strong> ${prod.wholesaleStock}</div>
+      `;
+    }
+
+    function handleTransferSubmit(e) {
+      e.preventDefault();
+      const select = document.getElementById("transferProdSelect");
+      const direction = document.getElementById("transferDirection").value;
+      const qty = parseInt(document.getElementById("transferQtyInput").value, 10);
+      const errEl = document.getElementById("transferError");
+      errEl.textContent = "";
+
+      if (!qty || qty <= 0) {
+        errEl.textContent = "Please enter a valid positive quantity.";
+        return;
+      }
+
+      const products = getProducts();
+      const prod = products.find(p => p.id === select.value);
+      if (!prod) return;
+
+      if (direction === "who_to_ret") {
+        // Wholesale -> Retail
+        if (prod.wholesaleStock < qty) {
+          errEl.textContent = t("err_insufficient_stock") + ` (Available Wholesale: ${prod.wholesaleStock})`;
+          return;
+        }
+        prod.wholesaleStock -= qty;
+        prod.retailStock += qty;
+      } else {
+        // Retail -> Wholesale
+        if (prod.retailStock < qty) {
+          errEl.textContent = t("err_insufficient_stock") + ` (Available Retail: ${prod.retailStock})`;
+          return;
+        }
+        prod.retailStock -= qty;
+        prod.wholesaleStock += qty;
+      }
+
+      saveProducts(products);
+      closeTransferModal();
+      renderStockTable();
+      showToast(t("success"), "success");
+    }
+  </script>
+</body>
+</html>

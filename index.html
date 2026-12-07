@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>முரளிசங்கர் மளிகை அங்காடி | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="top-notice-bar">
+    <div class="container top-notice-content">
+      <div class="notice-badges-group">
+        <span class="pill-badge pill-orange" data-i18n="pickup_only_badge">கடையில் நேரடி விநியோகம் மட்டுமே</span>
+        <span class="pill-badge pill-green" data-i18n="orders_24x7_badge">24x7 முன்பதிவு ஏற்றுக்கொள்ளப்படும்</span>
+        <span class="pill-badge pill-status-open" id="storeStatusBadge" data-i18n="store_status_open">கடை திறந்துள்ளது</span>
+      </div>
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo-area">
+        <div class="brand-icon">🏪</div>
+        <div class="brand-text-block">
+          <span class="store-name-display">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="store-tagline-text" data-i18n="store_tagline">தரம், தூய்மை, நியாயமான விலை - 24x7 முன்பதிவு</span>
+        </div>
+      </a>
+
+      <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">முகப்பு</a>
+        <a href="retail.html" class="nav-link" data-i18n="nav_retail">சில்லறை விற்பனை</a>
+        <a href="wholesale.html" class="nav-link nav-link-wholesale" data-i18n="nav_wholesale">மொத்த விற்பனை</a>
+        <a href="#contact-section" class="nav-link" data-i18n="nav_contact">தொடர்பு</a>
+        <a href="admin.html" class="nav-link" data-i18n="nav_admin">நிர்வாகி உள்நுழைவு</a>
+        <button class="nav-cart-btn btn-cart-trigger">
+          <span>🛒</span>
+          <span data-i18n="nav_cart">கூடை</span>
+          <span class="cart-count-badge" style="display: none;">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-banner">
+    <div class="container hero-content">
+      <div class="hero-pill-row">
+        <span class="pill-badge pill-orange">⚡ Sankarapuram, Kallakurichi</span>
+        <span class="pill-badge pill-green" data-i18n="orders_24x7_badge">24x7 முன்பதிவு</span>
+      </div>
+      <h1 class="hero-title" data-i18n="hero_title">சங்கராபுரத்தின் முன்னணி மளிகைக் கடை</h1>
+      <p class="hero-desc" id="heroBannerDesc">
+        வணக்கம்! எங்கள் கடையில் உயர்தர மளிகைப் பொருட்கள் சில்லறை மற்றும் மொத்த விலையில் கிடைக்கும். கடையில் மட்டுமே நேரடி விநியோகம்!
+      </p>
+      <div class="hero-cta-group">
+        <a href="retail.html" class="btn btn-primary" data-i18n="btn_shop_retail">🛒 சில்லறை அங்காடி செல்ல</a>
+        <a href="wholesale.html" class="btn btn-accent" data-i18n="btn_shop_wholesale">📦 மொத்த விற்பனை அங்காடி செல்ல</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Store Pickup Notice Banner Card -->
+  <div class="container notice-card-container">
+    <div class="pickup-notice-card">
+      <div class="notice-icon-circle">📍</div>
+      <div class="notice-content">
+        <div class="notice-title" data-i18n="notice_title">முக்கிய தகவல்: வாடிக்கையாளர் கவனத்திற்கு</div>
+        <div class="notice-desc" data-i18n="notice_text">
+          எங்கள் கடையில் முன்பதிவு செய்யப்பட்ட பொருட்களை கடையில் நேரில் வந்து மட்டுமே பெற்றுக்கொள்ள முடியும் (Store Pickup Only). வீட்டு விநியோகம் கிடையாது. எந்த நேரத்திலும் 24 மணி நேரமும் ஆன்லைனில் முன்பதிவு செய்யலாம்.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search & Category Filters -->
+  <section class="filter-search-section">
+    <div class="container">
+      <div class="search-box-wrapper">
+        <span class="search-icon-glass">🔍</span>
+        <input type="text" id="homeSearchInput" class="search-input" data-i18n-placeholder="search_placeholder" placeholder="பொருளின் பெயர் அல்லது வகையைத் தேடுக..." />
+      </div>
+
+      <div class="category-pills-bar">
+        <button class="cat-pill active" data-category="all" data-i18n="cat_all">அனைத்தும்</button>
+        <button class="cat-pill" data-category="rice" data-i18n="cat_rice">🌾 அரிசி வகைகள்</button>
+        <button class="cat-pill" data-category="pulses" data-i18n="cat_pulses">🥣 பருப்பு வகைகள்</button>
+        <button class="cat-pill" data-category="oil" data-i18n="cat_oil">🛢️ எண்ணெய் வகைகள்</button>
+        <button class="cat-pill" data-category="spices" data-i18n="cat_spices">🌶️ மசாலா பொருட்கள்</button>
+        <button class="cat-pill" data-category="sugar" data-i18n="cat_sugar">🍯 சர்க்கரை & வெல்லம்</button>
+        <button class="cat-pill" data-category="flour" data-i18n="cat_flour">🌾 மாவு வகைகள்</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products Section -->
+  <main class="products-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="section_featured">⭐ முக்கிய மளிகைப் பொருட்கள்</h2>
+        <a href="retail.html" class="nav-link" data-i18n="view_all">அனைத்தையும் பார் →</a>
+      </div>
+      <div class="product-grid" id="homeFeaturedGrid">
+        <!-- Rendered via JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Store Information & Contact Section -->
+  <section class="store-info-section" id="contact-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="section_contact">📍 கடையின் முகவரி & தொடர்பு விவரங்கள்</h2>
+      </div>
+
+      <div class="store-info-grid">
+        <div class="info-card-box">
+          <h3 data-i18n="store_title">முரளிசங்கர் மளிகை அங்காடி</h3>
+          <div class="info-detail-item">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong data-i18n="store_address_label">முகவரி:</strong><br>
+              <span class="store-address-display">45 பஜார் தெரு, சங்கராபுரம், கள்ளக்குறிச்சி மாவட்டம், தமிழ்நாடு - 606401</span>
+            </div>
+          </div>
+          <div class="info-detail-item">
+            <span class="info-icon">📞</span>
+            <div>
+              <strong data-i18n="store_phone_label">அலைபேசி:</strong><br>
+              <a href="tel:+919842567890" id="storePhoneLink">+91 98425 67890</a>
+            </div>
+          </div>
+          <div class="info-detail-item">
+            <span class="info-icon">💬</span>
+            <div>
+              <strong data-i18n="store_whatsapp_label">வாட்ஸ்அப்:</strong><br>
+              <a href="https://wa.me/919842567890" target="_blank" id="storeWhatsappLink">+91 98425 67890</a>
+            </div>
+          </div>
+          <div class="info-detail-item">
+            <span class="info-icon">⏰</span>
+            <div>
+              <strong data-i18n="store_hours_label">பணி நேரம்:</strong><br>
+              <span id="storeHoursDisplay">திங்கள் - ஞாயிறு: காலை 7:00 - இரவு 10:00 (முன்பதிவு 24x7)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-placeholder-box">
+          <iframe 
+            class="map-iframe" 
+            id="googleMapsFrame"
+            src="https://maps.google.com/maps?q=45+Bazzar+Street+Sankarapuram+Kallakurichi+Tamil+Nadu&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4 class="store-name-display">முரளிசங்கர் மளிகை அங்காடி</h4>
+          <p style="font-size: 0.88rem; line-height: 1.6; margin-top: 0.5rem;" data-i18n="notice_text">
+            எங்கள் கடையில் முன்பதிவு செய்யப்பட்ட பொருட்களை கடையில் நேரில் வந்து மட்டுமே பெற்றுக்கொள்ள முடியும். வீட்டு விநியோகம் கிடையாது.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_retail">சில்லறை விற்பனை</h4>
+          <ul class="footer-links">
+            <li><a href="retail.html" data-i18n="cat_rice">அரிசி வகைகள்</a></li>
+            <li><a href="retail.html" data-i18n="cat_pulses">பருப்பு வகைகள்</a></li>
+            <li><a href="retail.html" data-i18n="cat_oil">எண்ணெய் வகைகள்</a></li>
+            <li><a href="retail.html" data-i18n="cat_spices">மசாலா பொருட்கள்</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_wholesale">மொத்த விற்பனை</h4>
+          <ul class="footer-links">
+            <li><a href="wholesale.html">25kg Rice Bags</a></li>
+            <li><a href="wholesale.html">Bulk Oil Cans</a></li>
+            <li><a href="wholesale.html">Dal Sacks</a></li>
+            <li><a href="wholesale.html">Commercial Spices</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="nav_admin">நிர்வாகம்</h4>
+          <ul class="footer-links">
+            <li><a href="admin.html" data-i18n="nav_admin">நிர்வாகி உள்நுழைவு</a></li>
+            <li><a href="dashboard.html" data-i18n="nav_dashboard">முதன்மை பலகை</a></li>
+            <li><a href="security-monitor.html" data-i18n="nav_security">பாதுகாப்பு & தனியுரிமை</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 Muralisankar Provisional Store. 45 Bazzar Street Sankarapuram. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderHomePageProducts();
+      syncStoreSettingsUI();
+
+      // Category Pill Click
+      document.querySelectorAll(".cat-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          const category = pill.getAttribute("data-category");
+          renderHomePageProducts(category, document.getElementById("homeSearchInput").value);
+        });
+      });
+
+      // Search Input
+      document.getElementById("homeSearchInput").addEventListener("input", (e) => {
+        const activeCat = document.querySelector(".cat-pill.active")?.getAttribute("data-category") || "all";
+        renderHomePageProducts(activeCat, e.target.value);
+      });
+
+      window.addEventListener("languageChanged", () => {
+        syncStoreSettingsUI();
+        const activeCat = document.querySelector(".cat-pill.active")?.getAttribute("data-category") || "all";
+        renderHomePageProducts(activeCat, document.getElementById("homeSearchInput").value);
+      });
+    });
+
+    function syncStoreSettingsUI() {
+      const settings = getStoreSettings();
+      const lang = getCurrentLanguage();
+      
+      const descEl = document.getElementById("heroBannerDesc");
+      if (descEl) {
+        descEl.textContent = lang === "ta" ? settings.bannerTextTa : settings.bannerTextEn;
+      }
+      
+      const hoursEl = document.getElementById("storeHoursDisplay");
+      if (hoursEl) {
+        hoursEl.textContent = lang === "ta" ? settings.openingHoursTa : settings.openingHoursEn;
+      }
+
+      const phoneLink = document.getElementById("storePhoneLink");
+      if (phoneLink) {
+        phoneLink.textContent = settings.phone;
+        phoneLink.href = `tel:${settings.phone.replace(/[^0-9+]/g, '')}`;
+      }
+
+      const waLink = document.getElementById("storeWhatsappLink");
+      if (waLink) {
+        waLink.textContent = settings.whatsapp;
+        waLink.href = `https://wa.me/${settings.whatsapp.replace(/[^0-9]/g, '')}`;
+      }
+
+      const statusBadge = document.getElementById("storeStatusBadge");
+      if (statusBadge) {
+        if (settings.storeStatus === "open") {
+          statusBadge.textContent = t("store_status_open");
+          statusBadge.className = "pill-badge pill-status-open";
+        } else if (settings.storeStatus === "closed") {
+          statusBadge.textContent = t("store_status_closed");
+          statusBadge.className = "pill-badge pill-status-closed";
+        } else {
+          statusBadge.textContent = t("store_status_temp_closed");
+          statusBadge.className = "pill-badge pill-orange";
+        }
+      }
+    }
+
+    function renderHomePageProducts(category = "all", searchQuery = "") {
+      const grid = document.getElementById("homeFeaturedGrid");
+      if (!grid) return;
+
+      const lang = getCurrentLanguage();
+      let products = getProducts().filter(p => p.showRetail);
+
+      if (category !== "all") {
+        products = products.filter(p => p.category === category);
+      }
+
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        products = products.filter(p => 
+          (p.nameTa && p.nameTa.toLowerCase().includes(q)) || 
+          (p.nameEn && p.nameEn.toLowerCase().includes(q)) ||
+          (p.category && p.category.toLowerCase().includes(q))
+        );
+      }
+
+      if (products.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">${t('no_products_found')}</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = products.map(prod => {
+        const title = lang === "ta" ? prod.nameTa : prod.nameEn;
+        const isLowStock = prod.retailStock > 0 && prod.retailStock < 20;
+        const isOutOfStock = prod.retailStock <= 0;
+
+        let stockBadgeHtml = `<span class="badge-stock-float badge-in-stock">${t('stock_avail')} ${prod.retailStock}</span>`;
+        if (isOutOfStock) {
+          stockBadgeHtml = `<span class="badge-stock-float badge-low-stock">${t('stock_out')}</span>`;
+        } else if (isLowStock) {
+          stockBadgeHtml = `<span class="badge-stock-float badge-low-stock">⚠️ ${t('stock_low')} (${prod.retailStock})</span>`;
+        }
+
+        return `
+          <div class="product-card">
+            <div class="product-image-wrap">
+              <img src="${prod.image}" alt="${title}" class="product-card-img" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=600&q=80'">
+              ${stockBadgeHtml}
+            </div>
+            <div class="product-info-wrap">
+              <span class="product-cat-tag">${prod.category}</span>
+              <h3 class="product-title-ta">${prod.nameTa}</h3>
+              <p class="product-title-en">${prod.nameEn}</p>
+              
+              <div class="product-pricing-row">
+                <div class="price-box">
+                  <span class="price-caption">${t('price_retail')}</span>
+                  <span class="price-main">${formatCurrency(prod.retailPrice)}</span>
+                </div>
+                <div class="stock-indicator">
+                  ${t('stock_avail')} <strong>${prod.retailStock}</strong> ${lang === 'ta' ? (prod.unitTa || 'அளவு') : (prod.unitEn || 'Qty')}
+                </div>
+              </div>
+
+              <div class="card-action-bar">
+                <div class="qty-control">
+                  <button class="qty-btn" onclick="stepQty('home-qty-${prod.id}', -1)">-</button>
+                  <span class="qty-display" id="home-qty-${prod.id}">1</span>
+                  <button class="qty-btn" onclick="stepQty('home-qty-${prod.id}', 1)">+</button>
+                </div>
+                <button class="btn btn-add-cart-card" ${isOutOfStock ? 'disabled' : ''} onclick="handleAddToCartClick('${prod.id}', 'retail', 'home-qty-${prod.id}')">
+                  ${isOutOfStock ? t('stock_out') : ('🛒 ' + t('btn_add_cart'))}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function stepQty(elementId, delta) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      let val = parseInt(el.textContent, 10) || 1;
+      val = Math.max(1, val + delta);
+      el.textContent = val;
+    }
+
+    function handleAddToCartClick(productId, type, qtyElementId) {
+      const el = document.getElementById(qtyElementId);
+      const qty = el ? parseInt(el.textContent, 10) || 1 : 1;
+      addToCart(productId, type, qty);
+    }
+  </script>
+</body>
+</html>

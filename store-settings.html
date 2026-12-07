@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>கடை அமைப்புகள் | Muralisankar Provisional Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page-body">
+
+  <!-- Admin Header -->
+  <header class="admin-header">
+    <div class="admin-title-row">
+      <a href="dashboard.html" class="brand-logo-area">
+        <div class="brand-icon" style="width: 40px; height: 40px; font-size: 1.3rem;">⚙️</div>
+        <div class="brand-text-block">
+          <span class="store-name-display" style="font-size: 1.1rem;">முரளிசங்கர் மளிகை அங்காடி</span>
+          <span class="admin-badge" data-i18n="settings_title">கடை அமைப்புகள் (Settings)</span>
+        </div>
+      </a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="lang-switcher">
+        <button class="lang-btn active" data-lang="ta">தமிழ்</button>
+        <button class="lang-btn" data-lang="en">English</button>
+      </div>
+      <button class="btn btn-outline-danger" style="min-height: 38px; padding: 0.4rem 0.8rem; font-size: 0.85rem;" onclick="adminLogout()" data-i18n="nav_logout">
+        🚪 வெளியேறு
+      </button>
+    </div>
+  </header>
+
+  <!-- Admin Navigation Bar -->
+  <nav class="admin-nav-bar">
+    <ul class="admin-nav-links">
+      <li class="admin-nav-item"><a href="dashboard.html">📊 <span data-i18n="nav_dashboard">முதன்மை பலகை</span></a></li>
+      <li class="admin-nav-item"><a href="products.html">🛍️ <span data-i18n="nav_products">பொருட்கள் மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="stock-management.html">📦 <span data-i18n="nav_stock">கையிருப்பு மேலாண்மை</span></a></li>
+      <li class="admin-nav-item"><a href="orders.html">📑 <span data-i18n="nav_orders">முன்பதிவுகள்</span></a></li>
+      <li class="admin-nav-item"><a href="store-settings.html" class="active">⚙️ <span data-i18n="nav_settings">கடை அமைப்புகள்</span></a></li>
+      <li class="admin-nav-item"><a href="security-monitor.html">🛡️ <span data-i18n="nav_security">பாதுகாப்பு & தனியுரிமை</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="admin-container">
+    <div class="admin-card" style="max-width: 850px; margin: 0 auto;">
+      <div class="admin-card-header">
+        <h2 class="admin-card-title" data-i18n="settings_title">கடை பொது அமைப்புகள் & தகவல் மேலாண்மை</h2>
+        <button type="button" class="btn btn-secondary" onclick="resetToDefaults()" style="font-size: 0.85rem;">
+          🔄 மீட்டமை (Reset Defaults)
+        </button>
+      </div>
+
+      <form id="storeSettingsForm" onsubmit="handleSettingsSave(event)">
+        
+        <!-- Store Status (Open, Closed, Temporarily Closed) -->
+        <div class="form-group" style="background: #F8FAFC; padding: 1rem; border-radius: 8px; border: 1px solid var(--border-color);">
+          <label class="form-label" for="storeStatusSelect" style="font-size: 1rem; color: var(--primary-green); font-weight: 700;" data-i18n="set_status">
+            கடையின் தற்போதைய நிலை (Current Store Status):
+          </label>
+          <select id="storeStatusSelect" class="form-select" style="font-size: 1.05rem; font-weight: 700;">
+            <option value="open">🟢 திறந்துள்ளது (Open - Orders Accepted)</option>
+            <option value="closed">🔴 மூடப்பட்டுள்ளது (Closed)</option>
+            <option value="temporarily_closed">🟠 தற்காலிகமாக மூடப்பட்டுள்ளது (Temporarily Closed)</option>
+          </select>
+          <small style="color: var(--text-secondary); display: block; margin-top: 0.3rem;">
+            இந்த நிலை வாடிக்கையாளர் முகப்புப் பக்கத்தின் மேல் பகுதியில் உடனடியாகத் தோன்றும்.
+          </small>
+        </div>
+
+        <!-- Store Names (Ta & En) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="storeNameTaInput" data-i18n="set_name_ta">கடையின் பெயர் (தமிழ்):</label>
+            <input type="text" id="storeNameTaInput" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="storeNameEnInput" data-i18n="set_name_en">கடையின் பெயர் (English):</label>
+            <input type="text" id="storeNameEnInput" class="form-input" required />
+          </div>
+        </div>
+
+        <!-- Store Addresses (Ta & En) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="storeAddressTaInput" data-i18n="set_addr_ta">முகவரி (தமிழ்):</label>
+            <textarea id="storeAddressTaInput" class="form-textarea" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="storeAddressEnInput" data-i18n="set_addr_en">முகவரி (English):</label>
+            <textarea id="storeAddressEnInput" class="form-textarea" rows="3" required></textarea>
+          </div>
+        </div>
+
+        <!-- Phones & WhatsApp -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="storePhoneInput" data-i18n="set_phone">தொடர்பு அலைபேசி எண்:</label>
+            <input type="text" id="storePhoneInput" class="form-input" required placeholder="+91 98425 67890" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="storeWhatsappInput" data-i18n="set_whatsapp">வாட்ஸ்அப் எண்:</label>
+            <input type="text" id="storeWhatsappInput" class="form-input" required placeholder="+91 98425 67890" />
+          </div>
+        </div>
+
+        <!-- Opening Hours (Ta & En) -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="storeHoursTaInput" data-i18n="set_hours_ta">வேலை நேரம் (தமிழ்):</label>
+            <input type="text" id="storeHoursTaInput" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="storeHoursEnInput" data-i18n="set_hours_en">Opening Hours (English):</label>
+            <input type="text" id="storeHoursEnInput" class="form-input" required />
+          </div>
+        </div>
+
+        <!-- Banner Text (Ta & En) -->
+        <div class="form-group">
+          <label class="form-label" for="bannerTaInput" data-i18n="set_banner_ta">முகப்பு அறிவிப்பு வாசகம் (தமிழ்):</label>
+          <textarea id="bannerTaInput" class="form-textarea" rows="2" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="bannerEnInput" data-i18n="set_banner_en">Homepage Banner Notice (English):</label>
+          <textarea id="bannerEnInput" class="form-textarea" rows="2" required></textarea>
+        </div>
+
+        <!-- Maps Link -->
+        <div class="form-group">
+          <label class="form-label" for="mapsLinkInput" data-i18n="set_maps">கூகிள் வரைபட இணைப்பு (Google Maps Link):</label>
+          <input type="url" id="mapsLinkInput" class="form-input" required />
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+          <button type="submit" class="btn btn-primary" style="padding: 0.85rem 2rem; font-size: 1.05rem;" data-i18n="btn_save_settings">
+            💾 அமைப்புகளைப் புதுப்பிக்கவும்
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (!checkAdminAuth(true)) return;
+      loadSettingsIntoForm();
+
+      window.addEventListener("languageChanged", () => {
+        applyTranslations();
+      });
+    });
+
+    function loadSettingsIntoForm() {
+      const s = getStoreSettings();
+
+      document.getElementById("storeStatusSelect").value = s.storeStatus || "open";
+      document.getElementById("storeNameTaInput").value = s.storeNameTa || "";
+      document.getElementById("storeNameEnInput").value = s.storeNameEn || "";
+      document.getElementById("storeAddressTaInput").value = s.addressTa || "";
+      document.getElementById("storeAddressEnInput").value = s.addressEn || "";
+      document.getElementById("storePhoneInput").value = s.phone || "";
+      document.getElementById("storeWhatsappInput").value = s.whatsapp || "";
+      document.getElementById("storeHoursTaInput").value = s.openingHoursTa || "";
+      document.getElementById("storeHoursEnInput").value = s.openingHoursEn || "";
+      document.getElementById("bannerTaInput").value = s.bannerTextTa || "";
+      document.getElementById("bannerEnInput").value = s.bannerTextEn || "";
+      document.getElementById("mapsLinkInput").value = s.mapsLink || "";
+    }
+
+    function handleSettingsSave(e) {
+      e.preventDefault();
+
+      const newSettings = {
+        storeStatus: document.getElementById("storeStatusSelect").value,
+        storeNameTa: document.getElementById("storeNameTaInput").value.trim(),
+        storeNameEn: document.getElementById("storeNameEnInput").value.trim(),
+        addressTa: document.getElementById("storeAddressTaInput").value.trim(),
+        addressEn: document.getElementById("storeAddressEnInput").value.trim(),
+        phone: document.getElementById("storePhoneInput").value.trim(),
+        whatsapp: document.getElementById("storeWhatsappInput").value.trim(),
+        openingHoursTa: document.getElementById("storeHoursTaInput").value.trim(),
+        openingHoursEn: document.getElementById("storeHoursEnInput").value.trim(),
+        bannerTextTa: document.getElementById("bannerTaInput").value.trim(),
+        bannerTextEn: document.getElementById("bannerEnInput").value.trim(),
+        mapsLink: document.getElementById("mapsLinkInput").value.trim()
+      };
+
+      saveStoreSettings(newSettings);
+      showToast(t("settings_saved_msg"), "success");
+      applyTranslations();
+    }
+
+    function resetToDefaults() {
+      if (confirm("Reset store settings to original defaults?")) {
+        saveStoreSettings(DEFAULT_SETTINGS);
+        loadSettingsIntoForm();
+        applyTranslations();
+        showToast("Settings reset to defaults", "info");
+      }
+    }
+  </script>
+</body>
+</html>
